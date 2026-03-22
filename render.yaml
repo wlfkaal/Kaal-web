@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kaal-website
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: BOT_CLIENT_ID
+        value: 1483097263826800691
